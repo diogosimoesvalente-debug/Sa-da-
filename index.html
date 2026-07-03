@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite 😊</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#ffe6f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.caixa{
+    text-align:center;
+    position:relative;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:15px;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+}
+
+#nao{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+    <h1>💖 Queres sair comigo amanhã? 💖</h1>
+
+    <button id="sim">Sim ❤️</button>
+    <button id="nao">Não 🙈</button>
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+
+let fugas = 0;
+const maxFugas = 5;
+
+nao.addEventListener("mouseover", () => {
+
+    if (fugas >= maxFugas) return;
+
+    fugas++;
+
+    const largura = window.innerWidth - 120;
+    const altura = window.innerHeight - 60;
+
+    nao.style.left = Math.random()*largura + "px";
+    nao.style.top = Math.random()*altura + "px";
+});
+
+sim.onclick = () => {
+    document.body.innerHTML =
+    "<h1 style='font-family:Arial;text-align:center;margin-top:20%;color:#e91e63;'>🥳 Boa! Amanhã combinamos! ❤️</h1>";
+};
+
+nao.onclick = () => {
+    document.body.innerHTML =
+    "<h1 style='font-family:Arial;text-align:center;margin-top:20%;'>😊 Sem problema! Fica para outra ocasião.</h1>";
+};
+</script>
+
+</body>
+</html>
